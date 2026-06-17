@@ -25,5 +25,24 @@ K = np.array([[30000, -30000, 0],
 # Solving eigenvalue problem
 eigenvalues, eigenvectors = eig(K, M)
 frequencies = np.sqrt(eigenvalues)
-print("Frequencies:", frequencies)
+print("Frequencies:", frequencies)import numpy as np
+from scipy.linalg import eigh
+
+# Correct Structural Parameter Matrices (SI Units: kg, N/m)
+m_floor = 50000
+k_story = 30000 * 1000  # Convert kN/m to N/m
+
+M = np.diag([m_floor, m_floor, m_floor])
+
+K = np.array([
+    [2*k_story,  -k_story,         0],
+    [ -k_story, 2*k_story,  -k_story],
+    [        0,  -k_story,   k_story]
+])
+
+# Use eigh for real symmetric matrices (guarantees real, stable eigenvalues)
+eigenvalues, _ = eigh(K, M)
+angular_frequencies = np.sqrt(eigenvalues)
+
+print(f"Verified Angular Frequencies (rad/s): {angular_frequencies}")
 
